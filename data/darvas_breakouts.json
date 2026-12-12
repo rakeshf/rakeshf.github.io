@@ -4,8 +4,8 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 1360.4,
-    "Box Low": 1298.1,
+    "Box High": 1348.8,
+    "Box Low": 1275.0,
     "Target": null
   },
   {
@@ -14,7 +14,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 2743.0,
-    "Box Low": 2486.0,
+    "Box Low": 2519.9,
     "Target": null
   },
   {
@@ -23,7 +23,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 1261.5,
-    "Box Low": 1146.8,
+    "Box Low": 1158.1,
     "Target": null
   },
   {
@@ -50,7 +50,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 537.05,
-    "Box Low": 513.0,
+    "Box Low": 509.25,
     "Target": null
   },
   {
@@ -59,7 +59,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 2272.0,
-    "Box Low": 2121.5,
+    "Box Low": 2157.7,
     "Target": null
   },
   {
@@ -86,7 +86,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 2069.1,
-    "Box Low": 2004.7,
+    "Box Low": 1988.2,
     "Target": null
   },
   {
@@ -139,7 +139,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 12398.0,
+    "Box High": 12307.0,
     "Box Low": 11856.0,
     "Target": null
   },
@@ -158,7 +158,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 205.17,
-    "Box Low": 189.9,
+    "Box Low": 191.5,
     "Target": null
   },
   {
@@ -167,7 +167,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 328.75,
-    "Box Low": 317.8,
+    "Box Low": 313.55,
     "Target": null
   },
   {
@@ -176,7 +176,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 972.8,
-    "Box Low": 886.5,
+    "Box Low": 904.0,
     "Target": null
   },
   {
@@ -193,8 +193,8 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 431.0,
-    "Box Low": 408.15,
+    "Box High": 440.75,
+    "Box Low": 410.0,
     "Target": null
   },
   {
@@ -202,7 +202,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 428.8,
+    "Box High": 424.95,
     "Box Low": 402.2,
     "Target": null
   },
@@ -211,7 +211,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 137.85,
+    "Box High": 139.08,
     "Box Low": 126.3,
     "Target": null
   },
@@ -220,8 +220,8 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 4430.5,
-    "Box Low": 4255.2,
+    "Box High": 4379.0,
+    "Box Low": 4226.0,
     "Target": null
   },
   {
@@ -230,7 +230,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 1648.0,
-    "Box Low": 1557.0,
+    "Box Low": 1574.9,
     "Target": null
   },
   {
@@ -238,7 +238,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 2723.9,
+    "Box High": 2633.9,
     "Box Low": 2544.0,
     "Target": null
   },
@@ -248,7 +248,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 360.65,
-    "Box Low": 342.1,
+    "Box Low": 343.65,
     "Target": null
   },
   {
@@ -283,7 +283,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 421.9,
+    "Box High": 419.8,
     "Box Low": 397.3,
     "Target": null
   },
@@ -292,7 +292,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 2135.5,
+    "Box High": 2133.3,
     "Box Low": 2083.9,
     "Target": null
   },
@@ -301,8 +301,8 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 1097.0,
-    "Box Low": 1049.9,
+    "Box High": 1091.5,
+    "Box Low": 1045.3,
     "Target": null
   },
   {
@@ -320,7 +320,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 6505.0,
-    "Box Low": 6100.5,
+    "Box Low": 6144.5,
     "Target": null
   },
   {
@@ -328,7 +328,7 @@
     "Signal": "No",
     "Direction": "",
     "Close": null,
-    "Box High": 7659.0,
+    "Box High": 7648.0,
     "Box Low": 7270.0,
     "Target": null
   },
@@ -338,7 +338,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 303.9,
-    "Box Low": 290.6,
+    "Box Low": 289.0,
     "Target": null
   },
   {
@@ -347,7 +347,7 @@
     "Direction": "",
     "Close": null,
     "Box High": 70.17,
-    "Box Low": 66.78,
+    "Box Low": 66.9,
     "Target": null
   }
 ]
