@@ -3,313 +3,313 @@
     "Symbol": "RELIANCE.NS",
     "Signal": "\ud83d\udd3d Pre-breakdown",
     "Direction": "down",
-    "Close": 1284.7,
+    "Close": 1283.7,
     "Box High": 1348.8,
-    "Box Low": 1275.0,
+    "Box Low": 1269.0,
     "Target": 1269.0
   },
   {
     "Symbol": "TCS.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 2646.6,
+    "Close": 2614.5,
     "Box High": 2743.0,
-    "Box Low": 2519.9,
+    "Box Low": 2555.5,
     "Target": null
   },
   {
     "Symbol": "INFY.NS",
-    "Signal": "No",
-    "Direction": "",
-    "Close": 1204.0,
+    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Direction": "down",
+    "Close": 1189.2,
     "Box High": 1261.5,
-    "Box Low": 1158.1,
-    "Target": null
+    "Box Low": 1182.1,
+    "Target": 1179.4
   },
   {
     "Symbol": "HDFCBANK.NS",
     "Signal": "\ud83d\udd3c Pre-breakout",
     "Direction": "up",
-    "Close": 867.65,
+    "Close": 875.0,
     "Box High": 877.95,
-    "Box Low": 846.0,
+    "Box Low": 848.0,
     "Target": 877.95
   },
   {
     "Symbol": "ICICIBANK.NS",
     "Signal": "\ud83d\udd3c Pre-breakout",
     "Direction": "up",
-    "Close": 1674.0,
+    "Close": 1678.4,
     "Box High": 1681.6,
-    "Box Low": 1630.7,
+    "Box Low": 1645.1,
     "Target": 1681.6
   },
   {
     "Symbol": "KOTAKBANK.NS",
-    "Signal": "No",
-    "Direction": "",
-    "Close": 520.5,
-    "Box High": 537.05,
-    "Box Low": 509.25,
-    "Target": null
+    "Signal": "\ud83d\udd3c Pre-breakout",
+    "Direction": "up",
+    "Close": 522.4,
+    "Box High": 529.0,
+    "Box Low": 504.5,
+    "Target": 529.0
   },
   {
     "Symbol": "HINDUNILVR.NS",
-    "Signal": "No",
-    "Direction": "",
-    "Close": 2198.8,
+    "Signal": "\ud83d\udd3b Confirmed breakdown",
+    "Direction": "down",
+    "Close": 2184.8,
     "Box High": 2272.0,
-    "Box Low": 2157.7,
-    "Target": null
+    "Box Low": 2190.3,
+    "Target": 2165.3
   },
   {
     "Symbol": "LT.NS",
     "Signal": "\ud83d\udd3c Pre-breakout",
     "Direction": "up",
-    "Close": 4163.5,
+    "Close": 4175.5,
     "Box High": 4212.0,
-    "Box Low": 4091.1,
+    "Box Low": 4080.0,
     "Target": 4212.0
   },
   {
     "Symbol": "SBIN.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 1141.0,
+    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Direction": "down",
+    "Close": 1127.1,
     "Box High": 1144.6,
-    "Box Low": 1106.8,
-    "Target": 1144.6
+    "Box Low": 1118.4,
+    "Target": 1115.4
   },
   {
     "Symbol": "BHARTIARTL.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 2024.0,
+    "Close": null,
     "Box High": 2069.1,
-    "Box Low": 1988.2,
+    "Box Low": 1980.7,
     "Target": null
   },
   {
     "Symbol": "ITC.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 305.5,
+    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Direction": "down",
+    "Close": 300.6,
     "Box High": 306.65,
-    "Box Low": 297.9,
-    "Target": 306.65
+    "Box Low": 299.1,
+    "Target": 299.1
   },
   {
     "Symbol": "ASIANPAINT.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 2616.6,
-    "Box High": 2643.6,
-    "Box Low": 2541.7,
-    "Target": 2643.6
-  },
-  {
-    "Symbol": "BAJFINANCE.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 1096.0,
-    "Box High": 1112.9,
-    "Box Low": 1050.1,
+    "Close": null,
+    "Box High": 2643.6,
+    "Box Low": 2541.7,
     "Target": null
   },
   {
-    "Symbol": "AXISBANK.NS",
-    "Signal": "\u2705 Confirmed breakout",
+    "Symbol": "BAJFINANCE.NS",
+    "Signal": "\ud83d\udd3c Pre-breakout",
     "Direction": "up",
-    "Close": 1467.5,
-    "Box High": 1462.7,
-    "Box Low": 1400.0,
-    "Target": 1462.7
+    "Close": 1103.5,
+    "Box High": 1112.9,
+    "Box Low": 1050.1,
+    "Target": 1112.9
+  },
+  {
+    "Symbol": "AXISBANK.NS",
+    "Signal": "\ud83d\udd3c Pre-breakout",
+    "Direction": "up",
+    "Close": 1462.9,
+    "Box High": 1470.0,
+    "Box Low": 1414.1,
+    "Target": 1470.0
   },
   {
     "Symbol": "MARUTI.NS",
     "Signal": "\ud83d\udd3c Pre-breakout",
     "Direction": "up",
-    "Close": 13750.0,
+    "Close": 13655.0,
     "Box High": 13847.0,
-    "Box Low": 13400.0,
+    "Box Low": 13447.0,
     "Target": 13847.0
   },
   {
     "Symbol": "ULTRACEMCO.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 12200.0,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
     "Box High": 12307.0,
     "Box Low": 11856.0,
-    "Target": 12307.0
+    "Target": null
   },
   {
     "Symbol": "SUNPHARMA.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
+    "Signal": "\u2705 Confirmed breakout",
     "Direction": "up",
-    "Close": 1927.0,
+    "Close": 1991.0,
     "Box High": 1947.8,
-    "Box Low": 1872.4,
+    "Box Low": 1883.7,
     "Target": 1947.8
   },
   {
     "Symbol": "WIPRO.NS",
-    "Signal": "No",
-    "Direction": "",
-    "Close": 197.74,
+    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Direction": "down",
+    "Close": 196.2,
     "Box High": 205.17,
-    "Box Low": 191.5,
-    "Target": null
+    "Box Low": 195.51,
+    "Target": 195.6
   },
   {
     "Symbol": "NTPC.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 318.2,
+    "Signal": "No",
+    "Direction": "",
+    "Close": 319.0,
     "Box High": 328.75,
-    "Box Low": 313.55,
-    "Target": 312.35
+    "Box Low": 312.35,
+    "Target": null
   },
   {
     "Symbol": "TECHM.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 955.5,
+    "Close": 949.0,
     "Box High": 972.8,
-    "Box Low": 904.0,
+    "Box Low": 917.0,
     "Target": null
   },
   {
     "Symbol": "ABB.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 7343.0,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
     "Box High": 7549.5,
-    "Box Low": 7290.0,
-    "Target": 7288.0
+    "Box Low": 7288.0,
+    "Target": null
   },
   {
     "Symbol": "APOLLOTYRE.NS",
     "Signal": "\u2705 Confirmed breakout",
     "Direction": "up",
-    "Close": 456.8,
-    "Box High": 440.75,
+    "Close": 462.5,
+    "Box High": 458.7,
     "Box Low": 410.0,
-    "Target": 440.75
+    "Target": 458.7
   },
   {
     "Symbol": "BEL.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
+    "Signal": "\u2705 Confirmed breakout",
     "Direction": "up",
-    "Close": 421.0,
-    "Box High": 424.95,
+    "Close": 424.4,
+    "Box High": 423.75,
     "Box Low": 402.2,
-    "Target": 424.95
+    "Target": 423.75
   },
   {
     "Symbol": "CANBK.NS",
-    "Signal": "No",
-    "Direction": "",
-    "Close": 136.0,
+    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Direction": "down",
+    "Close": 131.13,
     "Box High": 139.08,
-    "Box Low": 126.3,
-    "Target": null
+    "Box Low": 130.68,
+    "Target": 130.2
   },
   {
     "Symbol": "CUMMINSIND.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 4251.0,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
     "Box High": 4379.0,
-    "Box Low": 4226.0,
-    "Target": 4158.0
+    "Box Low": 4158.0,
+    "Target": null
   },
   {
     "Symbol": "DEEPAKNTR.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 1606.5,
+    "Close": 1604.0,
     "Box High": 1648.0,
-    "Box Low": 1574.9,
+    "Box Low": 1572.5,
     "Target": null
   },
   {
     "Symbol": "ESCORTS.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
+    "Signal": "\ud83d\udd3b Confirmed breakdown",
     "Direction": "down",
-    "Close": 2574.0,
+    "Close": 2516.4,
     "Box High": 2633.9,
-    "Box Low": 2544.0,
-    "Target": 2533.2
+    "Box Low": 2533.2,
+    "Target": 2507.1
   },
   {
     "Symbol": "FEDERALBNK.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 345.9,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
     "Box High": 360.65,
-    "Box Low": 343.65,
-    "Target": 339.95
+    "Box Low": 339.95,
+    "Target": null
   },
   {
     "Symbol": "IDFCFIRSTB.NS",
     "Signal": "\ud83d\udd3d Pre-breakdown",
     "Direction": "down",
-    "Close": 83.83,
-    "Box High": 88.65,
+    "Close": 83.44,
+    "Box High": 86.89,
     "Box Low": 82.62,
-    "Target": 82.62
+    "Target": 82.65
   },
   {
     "Symbol": "INDIAMART.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 1513.6,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
     "Box High": 1574.2,
     "Box Low": 1501.0,
-    "Target": 1501.0
+    "Target": null
   },
   {
     "Symbol": "INDHOTEL.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 920.25,
+    "Signal": "No",
+    "Direction": "",
+    "Close": 918.7,
     "Box High": 934.1,
-    "Box Low": 890.05,
-    "Target": 934.1
+    "Box Low": 890.35,
+    "Target": null
   },
   {
     "Symbol": "JUBLFOOD.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 415.0,
-    "Box High": 419.8,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
+    "Box High": 418.0,
     "Box Low": 397.3,
-    "Target": 419.8
+    "Target": null
   },
   {
     "Symbol": "LUPIN.NS",
-    "Signal": "\ud83d\udd3b Confirmed breakdown",
-    "Direction": "down",
-    "Close": 2080.0,
-    "Box High": 2133.3,
-    "Box Low": 2083.9,
-    "Target": 2080.0
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
+    "Box High": 2129.7,
+    "Box Low": 2080.0,
+    "Target": null
   },
   {
     "Symbol": "MGL.NS",
-    "Signal": "\ud83d\udd3c Pre-breakout",
-    "Direction": "up",
-    "Close": 1079.1,
-    "Box High": 1091.5,
+    "Signal": "No",
+    "Direction": "",
+    "Close": null,
+    "Box High": 1087.0,
     "Box Low": 1045.3,
-    "Target": 1091.5
+    "Target": null
   },
   {
     "Symbol": "PAGEIND.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 31475.0,
+    "Close": null,
     "Box High": 32075.0,
     "Box Low": 30915.0,
     "Target": null
@@ -318,36 +318,36 @@
     "Symbol": "PERSISTENT.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 6361.0,
+    "Close": null,
     "Box High": 6505.0,
-    "Box Low": 6144.5,
+    "Box Low": 6145.0,
     "Target": null
   },
   {
     "Symbol": "POLYCAB.NS",
     "Signal": "No",
     "Direction": "",
-    "Close": 7428.0,
+    "Close": null,
     "Box High": 7648.0,
     "Box Low": 7270.0,
     "Target": null
   },
   {
     "Symbol": "RECLTD.NS",
-    "Signal": "\ud83d\udd3b Confirmed breakdown",
+    "Signal": "\ud83d\udd3d Pre-breakdown",
     "Direction": "down",
-    "Close": 288.2,
+    "Close": 285.95,
     "Box High": 303.9,
-    "Box Low": 289.0,
-    "Target": 285.65
+    "Box Low": 285.65,
+    "Target": 284.9
   },
   {
     "Symbol": "ZEEL.NS",
-    "Signal": "\ud83d\udd3d Pre-breakdown",
-    "Direction": "down",
-    "Close": 67.62,
+    "Signal": "No",
+    "Direction": "",
+    "Close": 68.41,
     "Box High": 70.17,
-    "Box Low": 66.9,
-    "Target": 66.45
+    "Box Low": 66.45,
+    "Target": null
   }
 ]

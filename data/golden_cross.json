@@ -1,7 +1,12 @@
 [
   {
+    "Symbol": "HDFCBANK",
+    "Golden Cross Date": "2026-12-14",
+    "Last Price": 878.35
+  },
+  {
     "Symbol": "ULTRACEMCO",
     "Golden Cross Date": "2026-12-08",
-    "Last Price": 12200.0
+    "Last Price": 12253.0
   }
 ]
