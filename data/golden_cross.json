@@ -2,11 +2,21 @@
   {
     "Symbol": "HDFCBANK",
     "Golden Cross Date": "2026-12-14",
-    "Last Price": 878.35
+    "Last Price": 874.65
   },
   {
-    "Symbol": "ULTRACEMCO",
-    "Golden Cross Date": "2026-12-08",
-    "Last Price": 12253.0
+    "Symbol": "LT",
+    "Golden Cross Date": "2026-12-15",
+    "Last Price": 4297.2
+  },
+  {
+    "Symbol": "SBIN",
+    "Golden Cross Date": "2026-12-15",
+    "Last Price": 1114.5
+  },
+  {
+    "Symbol": "WIPRO",
+    "Golden Cross Date": "2026-12-15",
+    "Last Price": 192.67
   }
 ]
