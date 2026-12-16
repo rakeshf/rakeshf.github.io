@@ -2,21 +2,21 @@
   {
     "Symbol": "HDFCBANK",
     "Golden Cross Date": "2026-12-14",
-    "Last Price": 874.65
+    "Last Price": NaN
   },
   {
     "Symbol": "LT",
     "Golden Cross Date": "2026-12-15",
-    "Last Price": 4297.2
+    "Last Price": NaN
   },
   {
     "Symbol": "SBIN",
     "Golden Cross Date": "2026-12-15",
-    "Last Price": 1114.5
+    "Last Price": NaN
   },
   {
     "Symbol": "WIPRO",
     "Golden Cross Date": "2026-12-15",
-    "Last Price": 192.67
+    "Last Price": NaN
   }
 ]
