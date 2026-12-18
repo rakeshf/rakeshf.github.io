@@ -365,13 +365,12 @@ def process_symbol(symbol: str, log_dir: str):
             if not isinstance(chain, dict):
                 raise ValueError("option chain payload must be a dictionary")
 
-            records = chain.get("records")
-            if not isinstance(records, dict):
-                raise ValueError("option chain payload missing 'records' section")
-
-            option_data = records.get("data")
+            option_data = chain.get("data")
+            if not isinstance(option_data, list):
+                records = chain.get("records")
+                option_data = records.get("data") if isinstance(records, dict) else None
             if not isinstance(option_data, list) or not option_data:
-                raise ValueError("option chain payload missing 'records.data' rows")
+                raise ValueError("option chain payload missing data rows")
 
             for item in option_data:
                 if item.get("CE"):

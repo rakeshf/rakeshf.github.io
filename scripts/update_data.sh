@@ -26,10 +26,10 @@ ensure_python_env() {
     return
   fi
 
-  echo "--- Bootstrapping Python environment ---" >> "$LOG_FILE"
-  "$PYTHON_CMD" -m venv "$VENV_DIR" >> "$LOG_FILE" 2>&1
-  "$VENV_DIR/bin/python" -m pip install --upgrade pip >> "$LOG_FILE" 2>&1
-  "$VENV_DIR/bin/python" -m pip install -r "$REQS_FILE" >> "$LOG_FILE" 2>&1
+  echo "--- Bootstrapping Python environment ---" | tee -a "$LOG_FILE"
+  "$PYTHON_CMD" -m venv "$VENV_DIR" 2>&1 | tee -a "$LOG_FILE"
+  "$VENV_DIR/bin/python" -m pip install --upgrade pip 2>&1 | tee -a "$LOG_FILE"
+  "$VENV_DIR/bin/python" -m pip install -r "$REQS_FILE" 2>&1 | tee -a "$LOG_FILE"
   PYTHON_CMD="$VENV_DIR/bin/python"
 }
 
@@ -45,8 +45,8 @@ SCRIPTS=(
 
 pushd "$REPO_ROOT/scripts" > /dev/null
 for s in "${SCRIPTS[@]}"; do
-  echo "--- Running $s ---" >> "$LOG_FILE"
-  "$PYTHON_CMD" "$s" "$@" >> "$LOG_FILE" 2>&1
+  echo "--- Running $s ---" | tee -a "$LOG_FILE"
+  "$PYTHON_CMD" "$s" "$@" 2>&1 | tee -a "$LOG_FILE"
 done
 popd > /dev/null
 
