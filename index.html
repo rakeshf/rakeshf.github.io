@@ -317,7 +317,7 @@
                 <button type="button" class="btn btn-outline-primary active filter-btn" onclick="filterStocks('all', this)">All Stocks</button>
                 <button type="button" class="btn btn-outline-warning filter-btn" onclick="filterStocks('squeeze', this)">🔥 Squeeze On</button>
                 <button type="button" class="btn btn-outline-success filter-btn" onclick="filterStocks('long_buildup', this)">📈 Long Build-up</button>
-                <button type="button" class="btn btn-outline-danger filter-btn" onclick="filterStocks('short_covering', this)">📉 Short Covering</button>
+                <button type="button" class="btn btn-outline-success filter-btn" onclick="filterStocks('short_covering', this)">📈 Short Covering</button>
                 <button type="button" class="btn btn-outline-info filter-btn" onclick="filterStocks('high_score', this)">⭐ Top Setups (Score 3+)</button>
             </div>
         </div>
@@ -353,16 +353,66 @@
       document.documentElement.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
       localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
       updateToggleText();
-      loadDataAndRender();
+      applyThemeToCards();
     });
+
+    function getThemeColors() {
+      const isDark = document.body.classList.contains('dark-mode');
+      return {
+        text: isDark ? '#e1e1e1' : '#212529',
+        grid: isDark ? '#343a40' : '#e9ecef',
+        tableBackground: isDark ? '#1e1e1e' : '#fff'
+      };
+    }
+
+    // Recolour what is already on the page instead of fetching and rendering it again.
+    function applyThemeToCards() {
+      const colors = getThemeColors();
+      container.querySelectorAll('.stock-card-wrapper').forEach(col => {
+        const table = col.querySelector('table');
+        table.style.backgroundColor = colors.tableBackground;
+        table.style.color = colors.text;
+
+        const chart = col.querySelector('canvas')._oiChart;
+        if (!chart) return; // not drawn yet; it picks up the theme when it is
+        Object.values(chart.options.scales).forEach(scale => {
+          scale.title.color = colors.text;
+          scale.ticks.color = colors.text;
+          scale.grid.color = colors.grid;
+        });
+        chart.options.plugins.legend.labels.color = colors.text;
+        chart.update('none');
+      });
+    }
+
+    // Draw each chart only when its card is about to scroll into view.
+    const chartObserver = new IntersectionObserver((observed) => {
+      observed.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        chartObserver.unobserve(target);
+        target._drawChart();
+      });
+    }, { rootMargin: '300px' });
+
+    const MAX_CHART_DAYS = 30;
+
+    // Keep the last snapshot of each day, for the most recent days, newest first.
+    function pickDailySnapshots(fileNames) {
+      const latestByDay = new Map();
+      fileNames.slice().sort().forEach(fileName => {
+        latestByDay.set(fileName.replace('data/', '').slice(0, 10), fileName);
+      });
+      return Array.from(latestByDay.values()).reverse().slice(0, MAX_CHART_DAYS);
+    }
 
     function getSignalProps(signal) {
       if (!signal) return { icon: 'bi bi-question-circle', className: 'text-muted' };
       signal = signal.toLowerCase();
-      if (signal.includes('long') || signal.includes('build-up') || signal.includes('bullish')) {
+      // Bullish: new longs, or shorts closing. Bearish: new shorts, or longs closing.
+      if (signal.includes('long build-up') || signal.includes('short covering')) {
         return { icon: 'bi bi-arrow-up-circle-fill', className: 'signal-positive' };
       }
-      if (signal.includes('short') || signal.includes('unwinding') || signal.includes('bearish')) {
+      if (signal.includes('short build-up') || signal.includes('long unwinding')) {
         return { icon: 'bi bi-arrow-down-circle-fill', className: 'signal-negative' };
       }
       if (signal.includes('warning') || signal.includes('⚠')) {
@@ -409,8 +459,9 @@
             .filter(Boolean);
           const loadErrors = [];
           return Promise.all(
-            normalizedFiles.slice().reverse().map(fileName =>
-              fetch(fileName + '?t=' + Date.now())
+            pickDailySnapshots(normalizedFiles).reverse().map(fileName =>
+              // Snapshots rarely change once written, so let the browser cache them.
+              fetch(fileName)
                 .then(r => {
                   if (!r.ok) {
                     throw new Error(`HTTP ${r.status} ${r.statusText}`);
@@ -446,6 +497,8 @@
           }, {});
 
           populateStockSymbolList(Object.keys(grouped));
+          const cards = document.createDocumentFragment();
+          const themeColors = getThemeColors();
 
           Object.entries(grouped).forEach(([symbol, entries], idx) => {
             // Get the most recent entry for technicals and scoring
@@ -532,8 +585,8 @@
             table.style.border = '1px solid #dee2e6';
             table.style.borderRadius = '0.25rem';
             table.style.overflow = 'hidden';
-            table.style.backgroundColor = document.body.classList.contains('dark-mode') ? '#1e1e1e' : '#fff';
-            table.style.color = document.body.classList.contains('dark-mode') ? '#e1e1e1' : '#212529';
+            table.style.backgroundColor = themeColors.tableBackground;
+            table.style.color = themeColors.text;
             table.style.boxShadow = '0 0 0.25rem rgba(0, 0, 0, 0.1)';
             table.style.marginBottom = '0';
 
@@ -586,119 +639,123 @@
             card.id = 'card-' + idx;
             card.appendChild(cardBody);
             col.appendChild(card);
-            container.appendChild(col);
+            cards.appendChild(col);
 
-            // Prepare labels and datasets (keep nulls so Chart.js handles gaps)
-            const labels = entries.map(e => {
-              if (!e?.timestamp) return '';
-              return new Date(e.timestamp).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
-            });
-            const ceData = entries.map(e => safeNumber(e.total_ce_oi));
-            const peData = entries.map(e => safeNumber(e.total_pe_oi));
-            const priceData = entries.map(e => safeNumber(e.price));
-            const hasOiData = ceData.some(v => v !== null && v > 0) || peData.some(v => v !== null && v > 0);
-            const chartTextColor = document.body.classList.contains('dark-mode') ? '#e1e1e1' : '#212529';
-            const chartGridColor = document.body.classList.contains('dark-mode') ? '#343a40' : '#e9ecef';
-            const chartDatasets = hasOiData
-              ? [
-                  { label: 'Total CE OI', data: ceData, borderColor: '#fd7e14', backgroundColor: '#fd7e1488', fill: false, tension: 0.3, pointRadius: 2 },
-                  { label: 'Total PE OI', data: peData, borderColor: '#6f42c1', backgroundColor: '#6f42c188', fill: false, tension: 0.3, pointRadius: 2 }
-                ]
-              : [
-                  { label: 'Price', data: priceData, borderColor: '#0d6efd', backgroundColor: '#0d6efd33', fill: true, tension: 0.3, pointRadius: 2 }
-                ];
+            chartWrapper._drawChart = () => {
+              // Prepare labels and datasets (keep nulls so Chart.js handles gaps)
+              const labels = entries.map(e => {
+                if (!e?.timestamp) return '';
+                return new Date(e.timestamp).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
+              });
+              const ceData = entries.map(e => safeNumber(e.total_ce_oi));
+              const peData = entries.map(e => safeNumber(e.total_pe_oi));
+              const priceData = entries.map(e => safeNumber(e.price));
+              const hasOiData = ceData.some(v => v !== null && v > 0) || peData.some(v => v !== null && v > 0);
+              const chartColors = getThemeColors();
+              const chartTextColor = chartColors.text;
+              const chartGridColor = chartColors.grid;
+              const chartDatasets = hasOiData
+                ? [
+                    { label: 'Total CE OI', data: ceData, borderColor: '#fd7e14', backgroundColor: '#fd7e1488', fill: false, tension: 0.3, pointRadius: 2 },
+                    { label: 'Total PE OI', data: peData, borderColor: '#6f42c1', backgroundColor: '#6f42c188', fill: false, tension: 0.3, pointRadius: 2 }
+                  ]
+                : [
+                    { label: 'Price', data: priceData, borderColor: '#0d6efd', backgroundColor: '#0d6efd33', fill: true, tension: 0.3, pointRadius: 2 }
+                  ];
 
-            // create chart and store reference on canvas for later resize
-            const chart = new Chart(canvas.getContext('2d'), {
-              type: 'line',
-              data: {
-                labels,
-                datasets: chartDatasets
-              },
-              options: {
-                responsive: true,
-                onClick: (evt, activeEls) => {
-                  if (!activeEls.length) return;
-                  const ctx = activeEls[0].element.$context;
-                  const data = entries[ctx.dataIndex];
-
-                  const table = document.getElementById('metaTable-' + idx);
-                  if (!table) return;
-                  const rows = table.querySelectorAll('tr');
-
-                  rows.forEach(row => {
-                    const label = row.cells[0].textContent.trim();
-                    if (!label) return;
-
-                    switch (label) {
-                      case 'Signal': {
-                        const { icon, className } = getSignalProps(data.signal);
-                        row.cells[1].innerHTML = `<i class="${icon} me-2"></i> ${data.signal || 'N/A'}`;
-                        row.cells[1].className = className;
-                        break;
-                      }
-                      case 'Build Side': {
-                        const { className } = getBuildSideProps(data.build_side);
-                        row.cells[1].textContent = data.build_side || 'N/A';
-                        row.cells[1].className = className;
-                        break;
-                      }
-                      case 'CE OI Change %': {
-                        const v = safeNumber(data.ce_oi_change_pct);
-                        row.cells[1].textContent = v !== null ? v.toFixed(2) + '%' : 'N/A';
-                        row.cells[1].className = v > 0 ? 'oi-up' : v < 0 ? 'oi-down' : 'oi-neutral';
-                        break;
-                      }
-                      case 'PE OI Change %': {
-                        const v = safeNumber(data.pe_oi_change_pct);
-                        row.cells[1].textContent = v !== null ? v.toFixed(2) + '%' : 'N/A';
-                        row.cells[1].className = v > 0 ? 'oi-up' : v < 0 ? 'oi-down' : 'oi-neutral';
-                        break;
-                      }
-                      case 'OI Direction': {
-                        const { icon, className } = getOiDirectionProps(data.oi_direction);
-                        row.cells[1].innerHTML = `<i class="${icon}"></i>`;
-                        row.cells[1].className = className;
-                        break;
-                      }
-                    }
-                  });
+              // create chart and store reference on canvas for later resize
+              const chart = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                  labels,
+                  datasets: chartDatasets
                 },
-                maintainAspectRatio: false,
-                interaction: { mode: 'nearest', intersect: false },
-                scales: {
-                  y: {
-                    beginAtZero: hasOiData,
-                    title: { display: true, text: hasOiData ? 'Open Interest (OI)' : 'Price (₹)', color: chartTextColor },
-                    ticks: { color: chartTextColor },
-                    grid: { color: chartGridColor }
+                options: {
+                  responsive: true,
+                  onClick: (evt, activeEls) => {
+                    if (!activeEls.length) return;
+                    const ctx = activeEls[0].element.$context;
+                    const data = entries[ctx.dataIndex];
+
+                    const table = document.getElementById('metaTable-' + idx);
+                    if (!table) return;
+                    const rows = table.querySelectorAll('tr');
+
+                    rows.forEach(row => {
+                      const label = row.cells[0].textContent.trim();
+                      if (!label) return;
+
+                      switch (label) {
+                        case 'Signal': {
+                          const { icon, className } = getSignalProps(data.signal);
+                          row.cells[1].innerHTML = `<i class="${icon} me-2"></i> ${data.signal || 'N/A'}`;
+                          row.cells[1].className = className;
+                          break;
+                        }
+                        case 'Build Side': {
+                          const { className } = getBuildSideProps(data.build_side);
+                          row.cells[1].textContent = data.build_side || 'N/A';
+                          row.cells[1].className = className;
+                          break;
+                        }
+                        case 'CE OI Change %': {
+                          const v = safeNumber(data.ce_oi_change_pct);
+                          row.cells[1].textContent = v !== null ? v.toFixed(2) + '%' : 'N/A';
+                          row.cells[1].className = v > 0 ? 'oi-up' : v < 0 ? 'oi-down' : 'oi-neutral';
+                          break;
+                        }
+                        case 'PE OI Change %': {
+                          const v = safeNumber(data.pe_oi_change_pct);
+                          row.cells[1].textContent = v !== null ? v.toFixed(2) + '%' : 'N/A';
+                          row.cells[1].className = v > 0 ? 'oi-up' : v < 0 ? 'oi-down' : 'oi-neutral';
+                          break;
+                        }
+                        case 'OI Direction': {
+                          const { icon, className } = getOiDirectionProps(data.oi_direction);
+                          row.cells[1].innerHTML = `<i class="${icon}"></i>`;
+                          row.cells[1].className = className;
+                          break;
+                        }
+                      }
+                    });
                   },
-                  x: {
-                    title: { display: true, text: 'Timestamp (IST)', color: chartTextColor },
-                    ticks: { color: chartTextColor },
-                    grid: { color: chartGridColor }
-                  }
-                },
-                plugins: {
-                  legend: { position: 'top', labels: { color: chartTextColor } },
-                  tooltip: {
-                    callbacks: {
-                      label: ctx => {
-                        if (ctx.parsed.y === null || ctx.parsed.y === undefined) return 'N/A';
-                        return hasOiData
-                          ? `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}`
-                          : `${ctx.dataset.label}: ₹${ctx.parsed.y.toFixed(2)}`;
-                      },
-                      title: ctx => {
-                        const ts = entries[ctx[0].dataIndex]?.timestamp;
-                        return ts ? new Date(ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short', hour12: true }) : '';
+                  maintainAspectRatio: false,
+                  interaction: { mode: 'nearest', intersect: false },
+                  scales: {
+                    y: {
+                      beginAtZero: hasOiData,
+                      title: { display: true, text: hasOiData ? 'Open Interest (OI)' : 'Price (₹)', color: chartTextColor },
+                      ticks: { color: chartTextColor },
+                      grid: { color: chartGridColor }
+                    },
+                    x: {
+                      title: { display: true, text: 'Date (IST)', color: chartTextColor },
+                      ticks: { color: chartTextColor },
+                      grid: { color: chartGridColor }
+                    }
+                  },
+                  plugins: {
+                    legend: { position: 'top', labels: { color: chartTextColor } },
+                    tooltip: {
+                      callbacks: {
+                        label: ctx => {
+                          if (ctx.parsed.y === null || ctx.parsed.y === undefined) return 'N/A';
+                          return hasOiData
+                            ? `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}`
+                            : `${ctx.dataset.label}: ₹${ctx.parsed.y.toFixed(2)}`;
+                        },
+                        title: ctx => {
+                          const ts = entries[ctx[0].dataIndex]?.timestamp;
+                          return ts ? new Date(ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short', hour12: true }) : '';
+                        }
                       }
                     }
                   }
                 }
-              }
-            });
-            canvas._oiChart = chart;
+              });
+              canvas._oiChart = chart;
+            };
+            chartObserver.observe(chartWrapper);
 
             expandBtn.addEventListener('click', (evt) => {
               evt.stopPropagation();
@@ -730,6 +787,8 @@
               }, 220);
             });
           });
+
+          container.appendChild(cards);
 
           // Re-apply the active filter after data load
           filterStocks(currentFilter, null);

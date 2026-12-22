@@ -40,8 +40,8 @@ bash scripts/prepare_pages_artifact.sh
 | `golden_cross.py` | `darvas-box.txt` | `data/golden_cross.json` | `golden-cross-over.html` (`goldenCross`) |
 | `sentiment.py` | `sentiment.txt` (bare) | `data/sentiment_<date>.json` | `sentiment_dashboard.html` (inline) |
 
-- `data/index.json` lists bare snapshot filenames, newest first. `index.html` loads every listed snapshot and charts the OI history per symbol; `stock-details.html` shows one snapshot at a time, defaulting to the first.
-- Nothing prunes old snapshots (the monthly cleanup workflow was removed), so `index.html` makes more requests as `index.json` grows. Remove a snapshot from both `data/` and the index.
+- `data/index.json` lists bare snapshot filenames, newest first. `index.html` charts OI history per symbol from the last snapshot of each day, for the latest 30 days (`MAX_CHART_DAYS`); `stock-details.html` shows one snapshot at a time, defaulting to the first.
+- Nothing prunes old snapshots (the monthly cleanup workflow was removed). Remove a snapshot from both `data/` and the index.
 - The JSON keys are the contract between the Python and the JS, including display strings: `signal` may end in ` ⚠️`, and Darvas `Signal` values carry emoji. The JS matches by substring, so check both sides when renaming anything.
 - `screener.py` runs everything at import time (argument parsing, market check, thread pool), so its functions can't be imported in isolation.
 - Prices come from `nse_eq`, then Yahoo. Don't use `nse_fno` for prices: its current response has no previous close.
@@ -52,7 +52,7 @@ bash scripts/prepare_pages_artifact.sh
 ## Frontend
 
 - Pages load the committed `*.min.js` / `main.min.css`, **not** the sources. After editing `js/*.js` or `css/main.css`, regenerate the matching `.min` file; no minify command is recorded in the repo. `main.min.css` currently lags `main.css` (missing the `stock-card-highlight` rules).
-- `index.html` is self-contained: its own inline CSS/JS and dark mode (`localStorage.darkMode`, `body.dark-mode`). The pages using `themeToggle` use `localStorage.theme` and `data-bs-theme` instead.
+- `index.html` is self-contained: its own inline CSS/JS and dark mode (`localStorage.darkMode`, `body.dark-mode`). Charts are drawn lazily by an `IntersectionObserver`, so `canvas._oiChart` is undefined until a card nears the viewport. The pages using `themeToggle` use `localStorage.theme` and `data-bs-theme` instead.
 
 ## Deployment
 
