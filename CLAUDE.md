@@ -45,7 +45,8 @@ bash scripts/prepare_pages_artifact.sh
 - The JSON keys are the contract between the Python and the JS, including display strings: `signal` may end in ` ⚠️`, and Darvas `Signal` values carry emoji. The JS matches by substring, so check both sides when renaming anything.
 - `screener.py` runs everything at import time (argument parsing, market check, thread pool), so its functions can't be imported in isolation.
 - Prices come from `nse_eq`, then Yahoo. Don't use `nse_fno` for prices: its current response has no previous close.
-- OI changes are measured against the newest non-zero snapshot in `data/`, not `logs/stocks/`, which is gitignored and doesn't persist between CI runs. If the option chain fails, that snapshot's OI is reused, so the change is 0. Failed symbols are skipped; the run fails only if none succeed.
+- OI changes are measured against the last non-zero snapshot from an earlier day in `data/`, not `logs/stocks/`, which is gitignored and doesn't persist between CI runs. If the option chain fails, the newest snapshot's OI is reused. Failed symbols are skipped; the run fails only if none succeed.
+- Snapshots marked `"source": "nse_eod_archive"` were backfilled from NSE's end-of-day F&O files, not produced by `screener.py`.
 - `sentiment.py` is not run by any workflow, and its page only looks for today's file.
 
 ## Frontend

@@ -263,13 +263,16 @@ os.makedirs(output_dir, exist_ok=True)
 os.makedirs(log_dir, exist_ok=True)
 
 
-def find_nonzero_repo_oi_fallback(symbol: str):
+def find_nonzero_repo_oi_fallback(symbol: str, before_date: str = None):
     """Look through the repo's generated data snapshots for a non-zero OI entry.
     This acts as a second-stage fallback when the on-demand NSE payload is blocked
     and the per-symbol cache has been reset to zeros.
+    With before_date (YYYY-MM-DD), only snapshots from earlier days are considered.
     """
     history_files = sorted(glob.glob(os.path.join(output_dir, "*.json")))
     for path in reversed(history_files):
+        if before_date and os.path.basename(path)[:10] >= before_date:
+            continue
         try:
             with open(path, "r") as f:
                 payload = json.load(f)
@@ -333,8 +336,10 @@ def process_symbol(symbol: str, log_dir: str):
         price_direction = "↑" if price_change_pct > 0 else "↓"
 
         # ----- PREVIOUS OI ----- 
-        # Use the last committed snapshot: logs/ does not persist between CI runs.
-        prev = find_nonzero_repo_oi_fallback(symbol)
+        # Compare with the previous day's last snapshot, like the price change does.
+        # Same-day snapshots would give 0% on repeat runs after the market closes.
+        today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
+        prev = find_nonzero_repo_oi_fallback(symbol, before_date=today)
         if prev["total_oi"] == 0:
             prev = None
             if os.path.exists(oi_log_file):
@@ -366,14 +371,9 @@ def process_symbol(symbol: str, log_dir: str):
             chain_fallback_used = True
             print(f"⚠️ Option chain unavailable for {symbol}: {chain_error}. Falling back to cached OI snapshot.")
 
-            fallback_snapshot = None
-            if prev is not None:
+            fallback_snapshot = find_nonzero_repo_oi_fallback(symbol)
+            if fallback_snapshot["total_oi"] == 0:
                 fallback_snapshot = prev
-            if fallback_snapshot is None or (
-                int(fallback_snapshot.get("total_ce_oi", 0) or 0) == 0
-                and int(fallback_snapshot.get("total_pe_oi", 0) or 0) == 0
-            ):
-                fallback_snapshot = find_nonzero_repo_oi_fallback(symbol)
 
             if fallback_snapshot is not None:
                 total_ce_oi = int(fallback_snapshot.get("total_ce_oi", 0) or 0)
