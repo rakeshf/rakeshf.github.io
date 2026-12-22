@@ -144,32 +144,14 @@ def fetch_yahoo_price(symbol):
 
 @retry_on_exception(retries=3, delay=1)
 def fetch_eq_with_retry(symbol):
-    # Prefer nse_fno for lower latency and smaller payloads; fall back to nse_eq and Yahoo Finance.
-    try:
-        fno = nse_fno(symbol)
-        if isinstance(fno, dict):
-            ltp = fno.get("underlyingValue") or fno.get("lastPrice") or fno.get("ltp")
-            prev = fno.get("previousClose") or fno.get("prevClose") or None
-            try:
-                ltp_val = float(str(ltp).replace(',', ''))
-            except Exception:
-                ltp_val = None
-            if ltp_val is not None:
-                try:
-                    prev_val = float(str(prev).replace(',', '')) if prev is not None else None
-                except Exception:
-                    prev_val = None
-                return {"priceInfo": {"lastPrice": ltp_val, "previousClose": prev_val}}
-    except Exception:
-        # swallow and fallback
-        pass
-
+    # nse_fno is not used here: its current response has no previous close.
     try:
         eq = nse_eq(symbol)
-        if isinstance(eq, dict) and eq:
+        price_info = eq.get("priceInfo") if isinstance(eq, dict) else None
+        if price_info and price_info.get("lastPrice") and price_info.get("previousClose"):
             return eq
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"⚠️ NSE quote unavailable for {symbol}: {e}. Falling back to Yahoo Finance.")
 
     if yf is not None:
         return fetch_yahoo_price(symbol)
@@ -351,10 +333,13 @@ def process_symbol(symbol: str, log_dir: str):
         price_direction = "↑" if price_change_pct > 0 else "↓"
 
         # ----- PREVIOUS OI ----- 
-        prev = None
-        if os.path.exists(oi_log_file): 
-            with open(oi_log_file, "r") as f: 
-                prev = json.load(f)
+        # Use the last committed snapshot: logs/ does not persist between CI runs.
+        prev = find_nonzero_repo_oi_fallback(symbol)
+        if prev["total_oi"] == 0:
+            prev = None
+            if os.path.exists(oi_log_file):
+                with open(oi_log_file, "r") as f:
+                    prev = json.load(f)
 
         # ----- OPTION CHAIN ----- 
         total_ce_oi = 0
@@ -506,6 +491,6 @@ with open(index_file, "r") as f:
     index = json.load(f)
 
 if len(index) >= 2: 
-    alert_signal_changes(output_file, index[1])
+    alert_signal_changes(output_file, os.path.join(output_dir, normalize_index_path(index[1])))
 
 print(f"\n✅ Combined F&O summary saved to: {output_file}")

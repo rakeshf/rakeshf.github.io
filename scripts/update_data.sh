@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH:-}"
+# Append the system dirs (cron's PATH can be minimal) so that a Python already on
+# PATH, such as the one from actions/setup-python, wins over the system Python.
+export PATH="${PATH:+$PATH:}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 export PYTHONUNBUFFERED=1
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
