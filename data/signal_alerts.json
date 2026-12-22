@@ -1,1 +1,87 @@
-[]
+[
+  {
+    "symbol": "ITC",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "SBIN",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "AXISBANK",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "INFY",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "TCS",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "ONGC",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "BAJAJFINSV",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "ADANIENT",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "DIVISLAB",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "EICHERMOT",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up"
+  },
+  {
+    "symbol": "JIOFIN",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "BHEL",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "IDFCFIRSTB",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "COALINDIA",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "DRREDDY",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  }
+]
