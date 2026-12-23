@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "symbol": "LT",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "INFY",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "TCS",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  },
+  {
+    "symbol": "ICICIBANK",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "HDFCBANK",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "AXISBANK",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "old_signal": "Short Build-up \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  },
+  {
+    "symbol": "BAJFINANCE",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "TECHM",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "NTPC",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "HDFCLIFE",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "BAJAJFINSV",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "DIVISLAB",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  },
+  {
+    "symbol": "ADANIENT",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  },
+  {
+    "symbol": "TMPV",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "EICHERMOT",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering"
+  },
+  {
+    "symbol": "M&M",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "COALINDIA",
+    "old_signal": "Short Covering \u26a0\ufe0f",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "JIOFIN",
+    "old_signal": "Short Build-up \u26a0\ufe0f",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "IDFCFIRSTB",
+    "old_signal": "Long Build-up",
+    "new_signal": "Short Build-up \u26a0\ufe0f"
+  },
+  {
+    "symbol": "BHEL",
+    "old_signal": "Short Build-up \u26a0\ufe0f",
+    "new_signal": "Long Build-up"
+  },
+  {
+    "symbol": "DRREDDY",
+    "old_signal": "Long Unwinding",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  }
+]
