@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "symbol": "ICICIBANK",
+    "old_signal": "Long Build-up",
+    "new_signal": "Short Covering \u26a0\ufe0f"
+  },
+  {
+    "symbol": "INFY",
+    "old_signal": "Short Build-up \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  }
+]
