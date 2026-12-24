@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "symbol": "ITC",
+    "old_signal": "Short Build-up \u26a0\ufe0f",
+    "new_signal": "Long Unwinding"
+  }
+]
