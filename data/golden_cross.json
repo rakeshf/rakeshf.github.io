@@ -1,7 +1,17 @@
 [
   {
+    "Symbol": "INFY",
+    "Golden Cross Date": "2026-12-24",
+    "Last Price": NaN
+  },
+  {
+    "Symbol": "ITC",
+    "Golden Cross Date": "2026-12-24",
+    "Last Price": NaN
+  },
+  {
     "Symbol": "ABB",
     "Golden Cross Date": "2026-12-22",
-    "Last Price": 7570.0
+    "Last Price": NaN
   }
 ]
