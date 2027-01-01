@@ -1,22 +1,12 @@
 [
   {
-    "Symbol": "INFY",
-    "Golden Cross Date": "2026-12-24",
-    "Last Price": 1086.4
-  },
-  {
-    "Symbol": "ITC",
-    "Golden Cross Date": "2026-12-24",
-    "Last Price": 296.3
-  },
-  {
     "Symbol": "APOLLOTYRE",
     "Golden Cross Date": "2026-12-29",
-    "Last Price": 429.85
+    "Last Price": 433.2
   },
   {
     "Symbol": "MGL",
     "Golden Cross Date": "2026-12-29",
-    "Last Price": 1109.6
+    "Last Price": 1087.6
   }
 ]
